@@ -1,0 +1,14 @@
+name: Imprimir mensaje en consola
+on:
+    workflow_dispatch:
+        inputs:
+            mensaje:
+                description: 'Introduce un mensaje de texto'
+                required: true
+                default: 'Lorem ipsum'
+jobs:
+    imprimir:
+        runs-on: ubuntu-latest
+        steps:
+            -   name: Imprimir texto en consola
+                run: echo "${{ github.event.inputs.mensaje }}"
